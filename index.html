@@ -192,7 +192,87 @@
                 </div>
 
             </div>
+              <form id="incomeForm" class="transaction-form">
 
+    <div class="form-group">
+        <label for="incomeDescription">
+            Income Description
+        </label>
+
+        <input
+            type="text"
+            id="incomeDescription"
+            placeholder="e.g. Salary"
+            required
+        >
+    </div>
+
+
+    <div class="form-group">
+        <label for="incomeAmount">
+            Amount
+        </label>
+
+        <input
+            type="number"
+            id="incomeAmount"
+            placeholder="₦0.00"
+            min="1"
+            required
+        >
+    </div>
+
+
+    <div class="form-group">
+        <label for="incomeCategory">
+            Category
+        </label>
+
+        <select id="incomeCategory" required>
+
+            <option value="">
+                Select category
+            </option>
+
+            <option value="Salary">
+                Salary
+            </option>
+
+            <option value="Business">
+                Business
+            </option>
+
+            <option value="Gift">
+                Gift
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+    </div>
+
+
+    <div class="form-group">
+        <label for="incomeDate">
+            Date
+        </label>
+
+        <input
+            type="date"
+            id="incomeDate"
+            required
+        >
+    </div>
+    <br>
+
+    <button type="submit" class="btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Add Income
+    </button>
+
+</form><br>
   <!-- QUICK ADD -->
             <div class="quick-add">
 

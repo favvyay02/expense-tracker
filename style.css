@@ -528,7 +528,59 @@ body {
     justify-content: center;
 }
 
+/*ADD INCOME BUTTON*/
 
+#incomeForm .btn-primary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--green);
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Hover */
+
+#incomeForm .btn-primary:hover {
+    background: #219653;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 15px rgba(39, 174, 96, 0.2);
+}
+
+/* Click */
+
+#incomeForm .btn-primary:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+/* Icon */
+
+#incomeForm .btn-primary i {
+    font-size: 14px;
+}
 .quick-add button div {
     flex: 1;
 }
