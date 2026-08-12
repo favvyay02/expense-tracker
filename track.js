@@ -1,13 +1,6 @@
-/* =========================================
-   EXPENSE TRACKER
-   INCOME + EXPENSE SYSTEM
-========================================= */
-
-
-/* =========================================
-   ELEMENTS
-========================================= */
-
+//  EXPENSE TRACKER
+  //  INCOME + EXPENSE SYSTEM
+ 
 const sidebar =
     document.getElementById("sidebar");
 
@@ -30,9 +23,7 @@ const pageTitle =
     document.getElementById("pageTitle");
 
 
-/* =========================================
-   EXPENSE ELEMENTS
-========================================= */
+  //  EXPENSE ELEMENTS
 
 const expenseForm =
     document.getElementById("expenseForm");
@@ -49,10 +40,7 @@ const categoryInput =
 const dateInput =
     document.getElementById("date");
 
-
-/* =========================================
-   INCOME ELEMENTS
-========================================= */
+  //  INCOME ELEMENTS
 
 const incomeForm =
     document.getElementById("incomeForm");
@@ -70,9 +58,7 @@ const incomeDateInput =
     document.getElementById("incomeDate");
 
 
-/* =========================================
-   DASHBOARD ELEMENTS
-========================================= */
+  //  DASHBOARD ELEMENTS
 
 const balance =
     document.getElementById("balance");
@@ -99,54 +85,15 @@ const balanceToggle =
     document.getElementById("balanceToggle");
 
 
-/* =========================================
-   TRANSACTION STORAGE
-========================================= */
-
-/*
-    Everything is now stored together.
-
-    Example income:
-
-    {
-        id: 123,
-        type: "income",
-        description: "Salary",
-        amount: 100000,
-        category: "Salary",
-        date: "2026-08-12"
-    }
-
-    Example expense:
-
-    {
-        id: 456,
-        type: "expense",
-        description: "Food",
-        amount: 5000,
-        category: "Food",
-        date: "2026-08-12"
-    }
-*/
-
 let transactions =
     JSON.parse(
         localStorage.getItem("transactions")
     ) || [];
 
 
-/* =========================================
+/* 
    OLD EXPENSE DATA MIGRATION
-========================================= */
-
-/*
-    If you already used the previous version,
-    your old expenses are stored under
-    "expenses".
-
-    This converts them into transactions
-    automatically.
-*/
+ */
 
 const oldExpenses =
     JSON.parse(
@@ -192,18 +139,12 @@ if (
 
 }
 
-
-/* =========================================
-   BALANCE VISIBILITY
-========================================= */
+  //  BALANCE VISIBILITY
 
 let balanceVisible = true;
 
-
-/* =========================================
-   SIDEBAR
-========================================= */
-
+  //  SIDEBAR
+ 
 function openSidebar() {
 
     if (!sidebar) {
@@ -219,7 +160,6 @@ function openSidebar() {
     }
 
 }
-
 
 function closeSidebarMenu() {
 
@@ -237,10 +177,7 @@ function closeSidebarMenu() {
 
 }
 
-
-/* =========================================
-   SIDEBAR EVENTS
-========================================= */
+  //  SIDEBAR EVENTS
 
 if (sidebarToggle) {
 
@@ -271,17 +208,12 @@ if (sidebarBackdrop) {
 
 }
 
-
-/* =========================================
-   NAVIGATION
-========================================= */
+  //  NAVIGATION
 
 function showSection(sectionId) {
 
-    /*
-        Remove active state
-        from all sidebar items
-    */
+        // Remove active state
+        // from all sidebar items
 
     sidebarItems.forEach(function(item) {
 
@@ -289,10 +221,7 @@ function showSection(sectionId) {
 
     });
 
-
-    /*
-        Find selected navigation item
-    */
+  // Find selected navigation item
 
     const activeItem =
         document.querySelector(
@@ -301,10 +230,7 @@ function showSection(sectionId) {
             '"]'
         );
 
-
-    /*
-        Activate selected item
-    */
+  // Activate selected item
 
     if (activeItem) {
 
@@ -313,9 +239,7 @@ function showSection(sectionId) {
     }
 
 
-    /*
-        Hide every section
-    */
+    // Hide every section
 
     sections.forEach(function(section) {
 
@@ -325,10 +249,7 @@ function showSection(sectionId) {
 
     });
 
-
-    /*
-        Show selected section
-    */
+    /*Show selected section*/
 
     const selectedSection =
         document.getElementById(sectionId);
@@ -342,10 +263,6 @@ function showSection(sectionId) {
 
     }
 
-
-    /*
-        Page titles
-    */
 
     const titles = {
 
@@ -374,19 +291,13 @@ function showSection(sectionId) {
 
     }
 
-
-    /*
-        Close sidebar after navigation
-    */
+  /*Close sidebar after navigation */
 
     closeSidebarMenu();
 
 }
 
-
-/* =========================================
-   SIDEBAR NAVIGATION
-========================================= */
+   //SIDEBAR NAVIGATION
 
 sidebarItems.forEach(function(item) {
 
@@ -394,9 +305,7 @@ sidebarItems.forEach(function(item) {
         "click",
         function() {
 
-            /*
-                Logout
-            */
+  /* Logout*/
 
             if (this.id === "logoutBtn") {
 
@@ -423,10 +332,7 @@ sidebarItems.forEach(function(item) {
 
 });
 
-
-/* =========================================
-   QUICK NAVIGATION
-========================================= */
+/*  QUICK NAVIGATION*/
 
 document
     .querySelectorAll("[data-target]")
@@ -451,10 +357,7 @@ document
 
     });
 
-
-/* =========================================
-   ADD EXPENSE
-========================================= */
+ /* ADD EXPENSE*/
 
 if (expenseForm) {
 
@@ -482,10 +385,7 @@ if (expenseForm) {
             const date =
                 dateInput.value;
 
-
-            /*
-                Validation
-            */
+   /*Validation*/
 
             if (
                 description === "" ||
@@ -502,10 +402,7 @@ if (expenseForm) {
 
             }
 
-
-            /*
-                Create expense
-            */
+  /*Create expense*/
 
             const expense = {
 
@@ -527,43 +424,28 @@ if (expenseForm) {
 
             };
 
-
-            /*
-                Add transaction
-            */
+  /*Add transaction*/
 
             transactions.unshift(
                 expense
             );
 
-
-            /*
-                Save
-            */
+  /* Save*/
 
             saveTransactions();
 
-
-            /*
-                Reset form
-            */
+  /* Reset form*/
 
             expenseForm.reset();
 
 
             setToday();
 
-
-            /*
-                Update dashboard
-            */
+  /* Update dashboard*/
 
             updateTracker();
 
-
-            /*
-                Return dashboard
-            */
+  /* Return dashboard*/
 
             showSection(
                 "dashboard"
@@ -574,10 +456,7 @@ if (expenseForm) {
 
 }
 
-
-/* =========================================
-   ADD INCOME
-========================================= */
+/* ADD INCOME*/
 
 if (incomeForm) {
 
@@ -605,10 +484,7 @@ if (incomeForm) {
             const date =
                 incomeDateInput.value;
 
-
-            /*
-                Validation
-            */
+  /*Validation*/
 
             if (
                 description === "" ||
@@ -625,10 +501,7 @@ if (incomeForm) {
 
             }
 
-
-            /*
-                Create income
-            */
+  /*Create income */
 
             const income = {
 
@@ -650,43 +523,28 @@ if (incomeForm) {
 
             };
 
-
-            /*
-                Add transaction
-            */
+  /* Add transaction*/
 
             transactions.unshift(
                 income
             );
 
-
-            /*
-                Save
-            */
+  /*Save */
 
             saveTransactions();
 
-
-            /*
-                Reset form
-            */
+  /*Reset form*/
 
             incomeForm.reset();
 
 
             setIncomeDate();
 
-
-            /*
-                Update dashboard
-            */
+    /* Update dashboard*/
 
             updateTracker();
 
-
-            /*
-                Return dashboard
-            */
+  /* Return dashboard*/
 
             showSection(
                 "dashboard"
@@ -697,10 +555,7 @@ if (incomeForm) {
 
 }
 
-
-/* =========================================
-   SAVE TRANSACTIONS
-========================================= */
+  /* SAVE TRANSACTIONS*/
 
 function saveTransactions() {
 
@@ -711,10 +566,7 @@ function saveTransactions() {
 
 }
 
-
-/* =========================================
-   UPDATE EVERYTHING
-========================================= */
+  /* UPDATE EVERYTHING*/
 
 function updateTracker() {
 
@@ -728,10 +580,7 @@ function updateTracker() {
 
 }
 
-
-/* =========================================
-   CALCULATE TOTALS
-========================================= */
+  /* CALCULATE TOTALS*/
 
 function calculateTotals() {
 
@@ -788,20 +637,14 @@ function calculateTotals() {
 
 }
 
-
-/* =========================================
-   UPDATE DASHBOARD TOTALS
-========================================= */
+  /* UPDATE DASHBOARD TOTALS*/
 
 function updateTotals() {
 
     const totals =
         calculateTotals();
 
-
-    /*
-        Total income
-    */
+  /*Total income*/
 
     if (totalIncome) {
 
@@ -812,10 +655,7 @@ function updateTotals() {
 
     }
 
-
-    /*
-        Total expenses
-    */
+   /*Total expenses*/
 
     if (totalExpense) {
 
@@ -826,10 +666,7 @@ function updateTotals() {
 
     }
 
-
-    /*
-        Available balance
-    */
+  /* Available balance */
 
     if (
         balance &&
@@ -845,10 +682,7 @@ function updateTotals() {
 
 }
 
-
-/* =========================================
-   RECENT TRANSACTIONS
-========================================= */
+  /* RECENT TRANSACTIONS*/
 
 function renderRecentTransactions() {
 
@@ -856,10 +690,6 @@ function renderRecentTransactions() {
         return;
     }
 
-
-    /*
-        Nothing available
-    */
 
     if (transactions.length === 0) {
 
@@ -886,10 +716,7 @@ function renderRecentTransactions() {
 
     }
 
-
-    /*
-        Latest five transactions
-    */
+    /*Latest five transactions */
 
     const recent =
         transactions.slice(0, 5);
@@ -908,10 +735,7 @@ function renderRecentTransactions() {
 
 }
 
-
-/* =========================================
-   ALL TRANSACTIONS
-========================================= */
+  /* ALL TRANSACTIONS*/
 
 function renderAllTransactions(
     transactionArray = transactions
@@ -921,10 +745,7 @@ function renderAllTransactions(
         return;
     }
 
-
-    /*
-        Nothing available
-    */
+    /*Nothing available*/
 
     if (
         transactionArray.length === 0
@@ -953,10 +774,7 @@ function renderAllTransactions(
 
     }
 
-
-    /*
-        Display transactions
-    */
+  /*Display transactions*/
 
     allExpenses.innerHTML =
         transactionArray
@@ -971,10 +789,7 @@ function renderAllTransactions(
 
 }
 
-
-/* =========================================
-   CREATE TRANSACTION HTML
-========================================= */
+  /* CREATE TRANSACTION HTML */
 
 function createTransaction(
     transaction
@@ -1083,10 +898,7 @@ function createTransaction(
 
 }
 
-
-/* =========================================
-   DELETE TRANSACTION
-========================================= */
+  /*  DELETE TRANSACTION*/
 
 document.addEventListener(
     "click",
@@ -1123,10 +935,7 @@ document.addEventListener(
             return;
         }
 
-
-        /*
-            Confirm deletion
-        */
+   /*Confirm deletion*/
 
         const confirmed =
             confirm(
@@ -1140,10 +949,7 @@ document.addEventListener(
             return;
         }
 
-
-        /*
-            Remove transaction
-        */
+  /*Remove transaction*/
 
         transactions =
             transactions.filter(
@@ -1155,9 +961,7 @@ document.addEventListener(
             );
 
 
-        /*
-            Save and refresh
-        */
+  /*Save and refresh*/
 
         saveTransactions();
 
@@ -1166,10 +970,7 @@ document.addEventListener(
     }
 );
 
-
-/* =========================================
-   CATEGORY FILTER
-========================================= */
+/*  CATEGORY FILTER*/
 
 const filterButtons =
     document.querySelectorAll(".filter");
@@ -1182,9 +983,7 @@ filterButtons.forEach(
             "click",
             function() {
 
-                /*
-                    Remove active
-                */
+  /* Remove active*/
 
                 filterButtons.forEach(
                     function(btn) {
@@ -1196,10 +995,7 @@ filterButtons.forEach(
                     }
                 );
 
-
-                /*
-                    Activate current
-                */
+  /*Activate current*/
 
                 this.classList.add(
                     "active"
@@ -1209,10 +1005,7 @@ filterButtons.forEach(
                 const category =
                     this.textContent.trim();
 
-
-                /*
-                    All
-                */
+  /* All*/
 
                 if (
                     category === "All"
@@ -1224,10 +1017,7 @@ filterButtons.forEach(
 
                 }
 
-
-                /*
-                    Filter by category
-                */
+   // Filter by category
 
                 const filtered =
                     transactions.filter(
@@ -1242,9 +1032,7 @@ filterButtons.forEach(
                     );
 
 
-                /*
-                    Display filtered
-                */
+  // Display filtered
 
                 renderAllTransactions(
                     filtered
@@ -1256,10 +1044,7 @@ filterButtons.forEach(
     }
 );
 
-
-/* =========================================
-   BALANCE VISIBILITY
-========================================= */
+/* BALANCE VISIBILITY*/
 
 if (balanceToggle) {
 
@@ -1273,9 +1058,7 @@ if (balanceToggle) {
 
             if (balanceVisible) {
 
-                /*
-                    Show balance
-                */
+  /* Show balance */
 
                 updateTotals();
 
@@ -1286,9 +1069,7 @@ if (balanceToggle) {
             }
             else {
 
-                /*
-                    Hide balance
-                */
+  /*Hide balance*/
 
                 if (balance) {
 
@@ -1308,10 +1089,7 @@ if (balanceToggle) {
 
 }
 
-
-/* =========================================
-   QUICK ADD EXPENSE
-========================================= */
+/* QUICK ADD EXPENSE*/
 
 if (focusAdd) {
 
@@ -1344,10 +1122,7 @@ if (focusAdd) {
 
 }
 
-
-/* =========================================
-   TODAY'S DATE
-========================================= */
+/* TODAY'S DATE*/
 
 function getToday() {
 
@@ -1381,10 +1156,7 @@ function getToday() {
 
 }
 
-
-/* =========================================
-   SET EXPENSE DATE
-========================================= */
+/* SET EXPENSE DATE*/
 
 function setToday() {
 
@@ -1397,10 +1169,7 @@ function setToday() {
 
 }
 
-
-/* =========================================
-   SET INCOME DATE
-========================================= */
+/* SET INCOME DATE*/
 
 function setIncomeDate() {
 
@@ -1413,10 +1182,7 @@ function setIncomeDate() {
 
 }
 
-
-/* =========================================
-   CURRENCY FORMAT
-========================================= */
+/* CURRENCY FORMAT*/
 
 function formatCurrency(amount) {
 
@@ -1430,10 +1196,7 @@ function formatCurrency(amount) {
 
 }
 
-
-/* =========================================
-   DATE FORMAT
-========================================= */
+/*  DATE FORMAT*/
 
 function formatDate(date) {
 
@@ -1455,10 +1218,7 @@ function formatDate(date) {
 
 }
 
-
-/* =========================================
-   HTML SECURITY
-========================================= */
+/*  HTML SECURITY*/
 
 function escapeHTML(value) {
 
@@ -1486,10 +1246,7 @@ function escapeHTML(value) {
 
 }
 
-
-/* =========================================
-   REPORTS
-========================================= */
+/* REPORTS*/
 
 function updateReport() {
 
@@ -1500,7 +1257,6 @@ function updateReport() {
 
     const totals =
         calculateTotals();
-
 
     /*
         Report currently displays
@@ -1514,10 +1270,7 @@ function updateReport() {
 
 }
 
-
-/* =========================================
-   START APPLICATION
-========================================= */
+/* START APPLICATION*/
 
 setToday();
 

@@ -5,11 +5,11 @@
 }
 
 :root {
-    --primary: #5b3df5;
-    --primary-light: #7560e8;
+    --primary: rgb(114, 49, 114);
+    --primary-light: purple;
 
     --text: #182033;
-    --muted: #7d8497;
+    --muted: #141d35;
 
     --green: #27ae60;
     --red: #e53935;
@@ -341,7 +341,7 @@ body {
 .balance-card {
     background: linear-gradient(
         135deg,
-        #6250d9,
+        rgb(72, 9, 72),
         #7754d8
     );
 
@@ -542,7 +542,7 @@ body {
     border: none;
     border-radius: 10px;
 
-    background: var(--green);
+    background: rgb(234, 121, 234);
     color: var(--white);
 
     font-size: 15px;
@@ -560,7 +560,7 @@ body {
 /* Hover */
 
 #incomeForm .btn-primary:hover {
-    background: #219653;
+    background: rgba(128, 0, 128, 0.744);
 
     transform: translateY(-1px);
 
